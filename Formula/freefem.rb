@@ -6,8 +6,9 @@ class Freefem < Formula
   # "develop-latest" release. That release is replaced after every push, so the
   # commit is pinned here, not its files. To update: set `revision:` to the new
   # commit and increase `revision` below (bottles must then be rebuilt).
+  # No `branch:` here: with it, Homebrew builds the branch tip and ignores
+  # `revision:`.
   url "https://github.com/GeorgesSadaka/FreeFem-sources.git",
-      branch:   "develop",
       revision: "aacd0110045d46b48a61ff198021f48d88fa4c44"
   # FreeFEM's own version (configure.ac: AC_INIT 4.17). Several paths below
   # (lib/ff++/<version>, share/FreeFEM/<version>) are built from it.
@@ -15,8 +16,13 @@ class Freefem < Formula
   license "LGPL-3.0-only"
   revision 1
 
-  # Bottles (prebuilt) are added here by .github/workflows/bottle.yml (manual
-  # dispatch); without them `brew install` builds from source.
+  # Prebuilt bottles; other systems build from source. The golden_gate one was
+  # built on a Mac and uploaded by hand; .github/workflows/bottle.yml (manual
+  # dispatch) builds the others.
+  bottle do
+    root_url "https://github.com/olivierpironneau/homebrew-freefem/releases/download/bottles"
+    sha256 arm64_golden_gate: "581d3997afbf1f0fd42aae15bd028533b6f7708411dc0a3640e13b7663703507"
+  end
 
   depends_on "autoconf" => :build
   depends_on "automake" => :build
